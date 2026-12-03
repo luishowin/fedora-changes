@@ -630,8 +630,11 @@ export default class GdmLoginExtension extends Extension {
         if (!layout)
             return;
 
-        layout.x_expand = false;
-        layout.x_align = Clutter.ActorAlign.CENTER;
+        // The button's content box is wider than the user layout, so let the
+        // layout fill it and start-align the widget.  Centering would add
+        // several pixels of space before the avatar, unlike the prompt pill.
+        layout.x_expand = true;
+        layout.x_align = Clutter.ActorAlign.FILL;
 
         const userWidget = layout.get_first_child();
         if (!userWidget)
@@ -640,7 +643,7 @@ export default class GdmLoginExtension extends Extension {
         userWidget.orientation = Clutter.Orientation.HORIZONTAL;
         userWidget.remove_style_class_name('vertical');
         userWidget.add_style_class_name('horizontal');
-        userWidget.x_align = Clutter.ActorAlign.CENTER;
+        userWidget.x_align = Clutter.ActorAlign.START;
     }
 
     _stylePromptUserWidget() {

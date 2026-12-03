@@ -172,10 +172,17 @@
     color: #ffffff;
     font-size: 19px;
     padding: 0 43px 0 23px;
+    /* The stock theme draws a 2px inset focus ring on top of our border. */
+    box-shadow: none !important;
 }
 
 .login-dialog .login-dialog-prompt-entry:focus {
     border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: none !important;
+}
+
+.login-dialog .login-dialog-prompt-entry StLabel.hint-text {
+    color: rgba(255, 255, 255, 0.45);
 }
 
 .login-dialog .login-dialog-prompt-entry :ltr {
@@ -187,7 +194,7 @@
 }
 
 .login-dialog .login-dialog-button.next-button {
-    color: rgba(255, 255, 255, 0.62) !important;
+    color: rgba(255, 255, 255, 0.45) !important;
     padding: 0;
     margin-right: 13px;
 }
