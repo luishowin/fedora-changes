@@ -24,8 +24,10 @@ The prompt row is fixed at **441 px** for the current `luishowin` account:
 176 px user pill + 12 px gap + 253 px password pill. Both pills are **44 px**
 tall (about 20% shorter than the previous 56 px) with a 22 px radius and a single
 1 px border. The avatar is 30 px with a 7 px left inset — 5 px further left
-than the previous 12 px. The password entry keeps only the submit chevron; its
-stock peek/eye icon is disabled. The live background uses one full-screen 20%
+than the previous 12 px. The user-list pill keeps the same inset: its inner
+layout fills the button and starts at the padding edge, so the avatar does not
+gain extra space before the prompt opens. The password entry keeps only the
+submit chevron; its stock peek/eye icon is disabled. The live background uses one full-screen 20%
 black scrim, so there is no mid-screen overlay boundary.
 
 Both the initial avatar pill and the password row are anchored **80 px above
@@ -37,7 +39,9 @@ bottom gap.
 
 The auth prompt's user widget is converted to horizontal as soon as its child
 is set, and a prompt-scoped CSS rule fixes the avatar at 30 px. This avoids the
-brief 160 px avatar flash during the greeter-to-password transition.
+brief 160 px avatar flash during the greeter-to-password transition. The focused
+password entry keeps only its 1 px border — the stock 2 px inset focus shadow is
+suppressed — and the `Password` hint and submit chevron are 45% white.
 
 The **Options** trigger and popup items are 12 px, the popup rows use 3 px
 vertical padding, and the toggle switches are 32 × 18 px.
@@ -83,8 +87,8 @@ Shell version, the extension logs the problem and stock GDM login still works.
 ## Install
 
 The script writes to `/usr/local/share`, `/etc/dconf` and runs `dconf update`,
-so it needs sudo. Run it as your user, **not** with `sudo ./install.sh`, so it
-can read `~/Downloads/wpp.jpg`, `~/.local/share/icons/WhiteSur-cursors`,
+so it needs sudo. Running it as your user is recommended — it prompts for sudo
+itself and reads `~/Downloads/wpp.jpg`, `~/.local/share/icons/WhiteSur-cursors`,
 `~/.local/share/icons/WhiteSur` and
 `~/.local/share/icons/WhiteSur-System-Status-Custom`:
 
@@ -92,6 +96,10 @@ can read `~/Downloads/wpp.jpg`, `~/.local/share/icons/WhiteSur-cursors`,
 cd ~/Documents/fedora-changes/gdm-login-parity
 ./install.sh
 ```
+
+`sudo ./install.sh` also works: the script resolves your home through
+`SUDO_USER` instead of `/root`. Set `ASSET_HOME` if your icon themes live
+somewhere else.
 
 By default it reads `~/Downloads/wpp.jpg` and crops it to 1920×1080. Pass
 another path as the first argument. The image treatment is configurable:

@@ -41,6 +41,7 @@ the part you cannot re-derive from a diff six months later.
 | 2026-11-25 | [Resource monitor settings — per-metric visibility toggles](2026-11-25-resource-monitor-settings.md) | live |
 | 2026-11-25 | [Battery icon at full charge — green fill and bolt](2026-11-25-battery-fully-charged-icon.md) | live |
 | 2026-11-25 | [GDM icon overlay — writing through WhiteSur symlinks](2026-11-25-gdm-icon-overlay-symlinks.md) | live — greeter updates at the next logout |
+| 2026-12-03 | [GDM greeter polish — avatar inset, focus ring, faint hints](2026-12-03-gdm-login-polish.md) | live |
 
 ---
 
