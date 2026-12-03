@@ -4,28 +4,42 @@ set -euo pipefail
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 extension_name='gdm-background@luis.local'
-wallpaper="${1:-${HOME}/Downloads/wpp.jpg}"
 blur="${BLUR:-10}"
 dim="${DIM:-20}"
+
+# Locate the user's assets even when the script is started through sudo, where
+# HOME points at /root.  ASSET_HOME overrides the detection.
+if [[ -n "${ASSET_HOME:-}" ]]; then
+    asset_home=$ASSET_HOME
+elif [[ -n "${SUDO_USER:-}" && "${SUDO_USER}" != root ]]; then
+    asset_home=$(getent passwd "$SUDO_USER" | cut -d: -f6)
+    asset_home=${asset_home:-$HOME}
+else
+    asset_home=$HOME
+fi
+
+wallpaper="${1:-${asset_home}/Downloads/wpp.jpg}"
 
 background_dir='/usr/local/share/backgrounds/luishowin'
 extension_root='/usr/local/share/gnome-shell/extensions'
 icons_root='/usr/local/share/icons'
-cursor_source="${HOME}/.local/share/icons/WhiteSur-cursors"
+cursor_source="${asset_home}/.local/share/icons/WhiteSur-cursors"
 cursor_name='WhiteSur-cursors'
-icon_white="${HOME}/.local/share/icons/WhiteSur"
-icon_custom="${HOME}/.local/share/icons/WhiteSur-System-Status-Custom"
+icon_white="${asset_home}/.local/share/icons/WhiteSur"
+icon_custom="${asset_home}/.local/share/icons/WhiteSur-System-Status-Custom"
 icon_name='WhiteSur-GDM'
 dconf_file='/etc/dconf/db/gdm.d/20-luis-login-parity'
 
 if [[ ! -f "$wallpaper" ]]; then
     printf 'Wallpaper not found: %s\n' "$wallpaper" >&2
-    printf 'Pass a path as the first argument or put wpp.jpg in ~/Downloads.\n' >&2
+    printf 'Pass a path as the first argument, put wpp.jpg in ~/Downloads,\n' >&2
+    printf 'or set ASSET_HOME if the script runs through sudo.\n' >&2
     exit 1
 fi
 
 if [[ ! -d "$cursor_source" ]]; then
     printf 'Cursor theme not found: %s\n' "$cursor_source" >&2
+    printf 'Set ASSET_HOME to the home directory holding .local/share/icons.\n' >&2
     exit 1
 fi
 
@@ -33,6 +47,7 @@ for context in actions categories devices places status; do
     if [[ ! -d "$icon_white/$context/symbolic" ]]; then
         printf 'WhiteSur icon directory not found: %s\n' \
             "$icon_white/$context/symbolic" >&2
+        printf 'Set ASSET_HOME to the home directory holding .local/share/icons.\n' >&2
         exit 1
     fi
 done
@@ -40,6 +55,7 @@ done
 if [[ ! -d "$icon_custom/status/symbolic" ]]; then
     printf 'Custom status icon directory not found: %s\n' \
         "$icon_custom/status/symbolic" >&2
+    printf 'Set ASSET_HOME to the home directory holding .local/share/icons.\n' >&2
     exit 1
 fi
 
